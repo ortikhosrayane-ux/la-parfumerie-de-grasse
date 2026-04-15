@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/app/context/CartContext";
+import { WishlistProvider } from "@/app/context/WishlistContext";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import CustomCursor from "@/app/components/CustomCursor";
@@ -9,6 +10,11 @@ import LoadingScreen from "@/app/components/LoadingScreen";
 import ScrollRevealInit from "@/app/components/ScrollRevealInit";
 import MouseTrail from "@/app/components/MouseTrail";
 import ScrollProgress from "@/app/components/ScrollProgress";
+import SocialProofNotif from "@/app/components/SocialProofNotif";
+import WhatsAppButton from "@/app/components/WhatsAppButton";
+import CookieBanner from "@/app/components/CookieBanner";
+import WelcomePopup from "@/app/components/WelcomePopup";
+import BackToTop from "@/app/components/BackToTop";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -65,12 +71,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollProgress />
         {/* Animated film grain overlay */}
         <div className="grain-overlay" aria-hidden="true" />
-        <CartProvider>
-          <ScrollRevealInit />
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-        </CartProvider>
+        <SocialProofNotif />
+        <WhatsAppButton />
+        <BackToTop />
+        <CookieBanner />
+        <WelcomePopup />
+        <WishlistProvider>
+          <CartProvider>
+            <ScrollRevealInit />
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+          </CartProvider>
+        </WishlistProvider>
       </body>
     </html>
   );

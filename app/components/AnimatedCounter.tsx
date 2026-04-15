@@ -8,6 +8,7 @@ interface Props {
   prefix?: string;
   duration?: number; // ms
   className?: string;
+  decimals?: number;
 }
 
 export default function AnimatedCounter({
@@ -16,6 +17,7 @@ export default function AnimatedCounter({
   prefix = "",
   duration = 1200,
   className = "",
+  decimals = 0,
 }: Props) {
   const [display, setDisplay] = useState(0);
   const [rolling, setRolling] = useState(false);
@@ -34,12 +36,13 @@ export default function AnimatedCounter({
 
         setRolling(true);
         const start = Date.now();
+        const factor = Math.pow(10, decimals);
         const tick = () => {
           const elapsed = Date.now() - start;
           const progress = Math.min(elapsed / duration, 1);
           // Ease-out cubic
           const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplay(Math.round(eased * value));
+          setDisplay(Math.round(eased * value * factor) / factor);
           if (progress < 1) requestAnimationFrame(tick);
           else {
             setDisplay(value);
@@ -61,7 +64,7 @@ export default function AnimatedCounter({
       style={rolling ? { filter: "blur(0.5px)" } : {}}
     >
       {prefix}
-      {display}
+      {decimals > 0 ? display.toFixed(decimals) : display}
       {suffix}
     </span>
   );

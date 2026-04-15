@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useCart } from "@/app/context/CartContext";
+import { useWishlist } from "@/app/context/WishlistContext";
 import { useEffect, useRef, useState } from "react";
-import { ShoppingBag, Menu, X, Phone, Mail } from "lucide-react";
+import { ShoppingBag, Menu, X, Phone, Mail, Heart } from "lucide-react";
 
 export default function Navbar() {
   const { itemCount } = useCart();
+  const { count: wishCount } = useWishlist();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [badgeKey, setBadgeKey] = useState(0); // reset pour re-trigger animation
@@ -28,9 +30,11 @@ export default function Navbar() {
   }, [itemCount]);
 
   const navLinks = [
-    { href: "/", label: "Accueil" },
+    { href: "/",         label: "Accueil" },
     { href: "/boutique", label: "Boutique" },
-    { href: "/contact", label: "Contact" },
+    { href: "/guide",    label: "Guide" },
+    { href: "/faq",      label: "FAQ" },
+    { href: "/contact",  label: "Contact" },
   ];
 
   return (
@@ -107,8 +111,22 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Right: panier + burger */}
+          {/* Right: favoris + panier + burger */}
           <div className="flex items-center gap-4">
+            {/* Wishlist */}
+            <Link
+              href="/favoris"
+              className="relative hidden sm:flex items-center text-white/55 hover:text-rose-400 transition-colors duration-200"
+              aria-label={`Favoris — ${wishCount} article${wishCount !== 1 ? "s" : ""}`}
+            >
+              <Heart size={scrolled ? 17 : 19} strokeWidth={1.5} fill={wishCount > 0 ? "currentColor" : "none"} className="transition-all duration-300" />
+              {wishCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-rose-500 text-white text-[9px] font-bold min-w-[16px] h-[16px] rounded-full flex items-center justify-center px-1 leading-none">
+                  {wishCount}
+                </span>
+              )}
+            </Link>
+
             {/* Cart */}
             <Link
               href="/panier"
@@ -161,6 +179,14 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/favoris"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2 text-white/60 hover:text-rose-400 text-sm tracking-[0.2em] uppercase transition-colors"
+            >
+              <Heart size={13} fill={wishCount > 0 ? "currentColor" : "none"} />
+              Mes favoris {wishCount > 0 && `(${wishCount})`}
+            </Link>
             <div className="border-t border-white/10 pt-5 space-y-3">
               <a
                 href="tel:0664045145"

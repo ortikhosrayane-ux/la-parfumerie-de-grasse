@@ -10,7 +10,7 @@ import { useEffect } from "react";
  */
 export default function ScrollRevealInit() {
   useEffect(() => {
-    const selectors = ".reveal, .reveal-stagger, .title-reveal-line";
+    const selectors = ".reveal, .reveal-stagger, .title-reveal-line, .flip-in, .section-sep, .star-lit-group";
     const elements = Array.from(document.querySelectorAll<HTMLElement>(selectors));
 
     const observer = new IntersectionObserver(
@@ -18,6 +18,11 @@ export default function ScrollRevealInit() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
+            // Animate stars inside review cards
+            const stars = entry.target.querySelectorAll<HTMLElement>(".star-lit");
+            stars.forEach((s, i) => {
+              setTimeout(() => s.classList.add("animate"), i * 120);
+            });
             observer.unobserve(entry.target);
           }
         });

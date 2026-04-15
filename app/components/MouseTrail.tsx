@@ -25,38 +25,23 @@ export default function MouseTrail() {
 
     function onMove(e: MouseEvent) {
       const now = Date.now();
-      // Throttle: max one dot every 45ms and min movement 10px
+      // Throttle: one dot per 60ms minimum, min 14px movement
       const dx = e.clientX - lastPos.current.x;
       const dy = e.clientY - lastPos.current.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (now - lastTime.current < 45 || dist < 10) return;
+      if (now - lastTime.current < 60 || dx * dx + dy * dy < 196) return;
 
       lastTime.current = now;
       lastPos.current = { x: e.clientX, y: e.clientY };
 
-      // Spawn 1–2 dots
-      const count = Math.random() > 0.6 ? 2 : 1;
-      for (let i = 0; i < count; i++) {
-        const size = 3 + Math.random() * 4; // 3–7px
-        const el = document.createElement("div");
-        el.className = "trail-dot";
-        el.style.cssText = `
-          width: ${size}px;
-          height: ${size}px;
-          left: ${e.clientX + (Math.random() - 0.5) * 8}px;
-          top:  ${e.clientY + (Math.random() - 0.5) * 8}px;
-          transform: translate(-50%,-50%);
-          animation-duration: ${0.4 + Math.random() * 0.25}s;
-          opacity: ${0.4 + Math.random() * 0.3};
-        `;
-        container.appendChild(el);
+      // Max 20 dots in DOM at once
+      if (container!.childElementCount >= 20) return;
 
-        // Cleanup after animation
-        const dot = el;
-        setTimeout(() => {
-          if (dot.parentNode) dot.parentNode.removeChild(dot);
-        }, 700);
-      }
+      const size = 2 + Math.random() * 3; // 2–5px (smaller)
+      const el = document.createElement("div");
+      el.className = "trail-dot";
+      el.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX}px;top:${e.clientY}px;transform:translate(-50%,-50%);opacity:${0.35 + Math.random() * 0.25};`;
+      container!.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 500);
     }
 
     window.addEventListener("mousemove", onMove, { passive: true });

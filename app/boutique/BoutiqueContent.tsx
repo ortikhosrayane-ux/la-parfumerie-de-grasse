@@ -117,7 +117,7 @@ export default function BoutiqueContent() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Nom, marque, ref…"
-                className="w-full bg-stone-950 border border-white/10 text-white placeholder-white/25 pl-8 pr-3 py-2 text-xs focus:outline-none focus:border-gold/40 transition-colors"
+                className="search-glow w-full bg-stone-950 border border-white/10 text-white placeholder-white/25 pl-8 pr-3 py-2 text-xs focus:outline-none"
               />
             </div>
 

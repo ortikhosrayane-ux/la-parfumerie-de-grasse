@@ -4,6 +4,7 @@ import ProductCard from "@/app/components/ProductCard";
 import ParticlesBackground from "@/app/components/ParticlesBackground";
 import SectionSeparator from "@/app/components/SectionSeparator";
 import AnimatedCounter from "@/app/components/AnimatedCounter";
+import ReviewsCarousel from "@/app/components/ReviewsCarousel";
 import { produits } from "@/lib/products";
 import { ShieldCheck, Package, MapPin } from "lucide-react";
 import type { Metadata } from "next";
@@ -18,12 +19,6 @@ export default function HomePage() {
   const bestsellers = produits.filter((p) =>
     ["41", "99", "173", "63", "145", "02"].includes(p.ref)
   );
-
-  const avis = [
-    { nom: "Sophie M.", note: 5, texte: "Incroyable rapport qualité/prix. La tenue est excellente, je reçois des compliments toute la journée !", lieu: "Paris" },
-    { nom: "Karim B.", note: 5, texte: "J'ai commandé 5 flacons d'un coup. Chaque parfum est une réussite, difficile de faire le choix !", lieu: "Lyon" },
-    { nom: "Amandine T.", note: 5, texte: "Livraison rapide, packaging soigné et surtout un parfum magnifique. Je recommande les yeux fermés.", lieu: "Bordeaux" },
-  ];
 
   return (
     <>
@@ -249,8 +244,8 @@ export default function HomePage() {
             {bestsellers.map((p, i) => (
               <div
                 key={p.ref}
-                className="flip-in reveal"
-                style={{ transitionDelay: `${i * 120}ms`, animationDelay: `${i * 120}ms` }}
+                className="flip-in"
+                style={{ animationDelay: `${i * 130}ms` }}
               >
                 <ProductCard product={p} isBestseller />
               </div>
@@ -265,6 +260,77 @@ export default function HomePage() {
               Voir les {produits.length} parfums
             </Link>
           </div>
+        </div>
+      </section>
+
+      <SectionSeparator />
+
+      {/* ══════════════════════════════════════════
+          PROGRAMME FIDÉLITÉ — 3 tiers
+      ══════════════════════════════════════════ */}
+      <section className="py-20 max-w-7xl mx-auto px-6">
+        <div className="text-center mb-14 reveal">
+          <p className="text-gold text-xs tracking-[0.4em] uppercase mb-3">Programme fidélité</p>
+          <h2 className="font-display text-4xl text-cream font-light title-reveal-line inline-block">
+            Plus vous achetez, plus vous gagnez
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger">
+          {[
+            {
+              tier: "Bronze",
+              icon: "🥉",
+              color: "from-amber-900/30 to-stone-950",
+              border: "border-amber-800/30",
+              accent: "#CD7F32",
+              threshold: "Dès le 1er achat",
+              perks: ["Prix unique 28 €", "Livraison offerte dès 5 flacons", "Satisfait ou Remboursé 14j"],
+            },
+            {
+              tier: "Argent",
+              icon: "🥈",
+              color: "from-slate-700/30 to-stone-950",
+              border: "border-slate-500/35",
+              accent: "#C0C0C0",
+              threshold: "À partir de 5 flacons",
+              perks: ["Tous les avantages Bronze", "Code VPS10 : -10% permanent", "Accès aux nouveautés en avant-première"],
+              featured: true,
+            },
+            {
+              tier: "Or",
+              icon: "🥇",
+              color: "from-amber-700/30 to-stone-950",
+              border: "border-gold/35",
+              accent: "#C9A84C",
+              threshold: "À partir de 10 flacons",
+              perks: ["Tous les avantages Argent", "1 flacon gratuit au choix", "Livraison offerte à vie", "Service client prioritaire"],
+            },
+          ].map((tier) => (
+            <div
+              key={tier.tier}
+              className={`relative bg-gradient-to-b ${tier.color} border ${tier.border} p-8 text-center ${
+                tier.featured ? "ring-1 ring-white/10" : ""
+              }`}
+            >
+              {tier.featured && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-black text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-0.5">
+                  Populaire
+                </div>
+              )}
+              <p className="text-4xl mb-3">{tier.icon}</p>
+              <h3 className="font-display text-2xl mb-1" style={{ color: tier.accent }}>{tier.tier}</h3>
+              <p className="text-white/35 text-xs tracking-wide uppercase mb-6">{tier.threshold}</p>
+              <ul className="space-y-2.5 text-left">
+                {tier.perks.map(perk => (
+                  <li key={perk} className="flex items-start gap-2 text-sm text-white/55">
+                    <span style={{ color: tier.accent }} className="shrink-0 mt-0.5">✓</span>
+                    {perk}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -301,50 +367,48 @@ export default function HomePage() {
       <SectionSeparator />
 
       {/* ══════════════════════════════════════════
-          AVIS CLIENTS — glassmorphism + étoiles
+          WALL OF LOVE — carousel infini + compteurs
       ══════════════════════════════════════════ */}
-      <section className="py-20 bg-stone-950/30">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12 reveal">
+      <section className="py-20 bg-stone-950/30 overflow-hidden">
+        {/* Header */}
+        <div className="max-w-7xl mx-auto px-6 mb-12">
+          <div className="text-center reveal">
             <p className="text-gold text-xs tracking-[0.4em] uppercase mb-3">Témoignages</p>
-            <h2 className="font-display text-4xl text-cream font-light title-reveal-line inline-block">
-              Ils nous font confiance
+            <h2 className="font-display text-4xl text-cream font-light title-reveal-line inline-block mb-4">
+              Ils adorent VPS DIRECT
             </h2>
+            <p className="text-white/40 text-sm max-w-lg mx-auto">
+              Des milliers de clients satisfaits nous font confiance chaque mois
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger">
-            {avis.map((a) => (
-              <div key={a.nom} className="glass-card p-8 relative">
-                {/* Grand guillemet doré */}
-                <span
-                  className="absolute top-4 left-5 font-display text-6xl leading-none text-gold/20 select-none"
-                  aria-hidden="true"
-                >
-                  «
-                </span>
-                {/* Étoiles — animées */}
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: a.note }).map((_, i) => (
-                    <span
-                      key={i}
-                      className="star-lit text-lg"
-                      style={{ animationDelay: `${i * 120}ms` }}
-                    >
-                      ⭐
-                    </span>
-                  ))}
-                </div>
-                <p className="text-white/70 text-sm leading-relaxed italic mb-5 relative z-10">
-                  &ldquo;{a.texte}&rdquo;
+          {/* Global counters */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 reveal-stagger">
+            {[
+              { val: 2847, suf: "+", label: "Clients satisfaits",   prefix: "" },
+              { val: 12500, suf: "+", label: "Flacons livrés",      prefix: "" },
+              { val: 4.9,  suf: "/5", label: "Note moyenne",        prefix: "" },
+              { val: 98,   suf: "%", label: "Taux de satisfaction", prefix: "" },
+            ].map((item) => (
+              <div key={item.label} className="text-center bg-black/30 border border-white/6 py-6 px-4">
+                <p className="font-display font-semibold leading-none mb-2 text-gradient-gold"
+                   style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)" }}>
+                  <AnimatedCounter
+                    value={item.val}
+                    prefix={item.prefix}
+                    suffix={item.suf}
+                    duration={1600}
+                    decimals={item.val === 4.9 ? 1 : 0}
+                  />
                 </p>
-                <div>
-                  <p className="text-cream text-sm font-medium">{a.nom}</p>
-                  <p className="text-white/35 text-xs">{a.lieu}</p>
-                </div>
+                <p className="text-white/40 text-[11px] tracking-wide uppercase">{item.label}</p>
               </div>
             ))}
           </div>
         </div>
+
+        {/* Carousel */}
+        <ReviewsCarousel />
       </section>
 
       <SectionSeparator />
@@ -406,34 +470,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Animate stars when in view */}
-      <StarAnimInit />
     </>
-  );
-}
-
-// Tiny client wrapper to animate star icons
-function StarAnimInit() {
-  return (
-    <script
-      dangerouslySetInnerHTML={{
-        __html: `
-(function(){
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        var stars = e.target.querySelectorAll('.star-lit');
-        stars.forEach(function(s,i){
-          setTimeout(function(){ s.classList.add('animate'); }, i*120);
-        });
-        io.unobserve(e.target);
-      }
-    });
-  },{threshold:0.3});
-  document.querySelectorAll('.glass-card').forEach(function(c){ io.observe(c); });
-})();
-        `,
-      }}
-    />
   );
 }

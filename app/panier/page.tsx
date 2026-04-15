@@ -1,9 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useCart } from "@/app/context/CartContext";
 import FlaconIcon from "@/app/components/FlaconIcon";
-import { Trash2, Plus, Minus, Gift } from "lucide-react";
+import { Trash2, Plus, Minus, Gift, Tag, Check, X } from "lucide-react";
+
+const PROMO_CODES: Record<string, { type: "shipping" | "percent" | "bottle"; label: string; value: number }> = {
+  "BIENVENUE": { type: "shipping",  label: "Livraison offerte",     value: 0 },
+  "VPS10":     { type: "percent",   label: "-10% sur la commande",  value: 10 },
+  "FIDELE":    { type: "bottle",    label: "1 flacon offert",       value: 1 },
+};
 
 export default function PanierPage() {
   const {
@@ -16,6 +23,39 @@ export default function PanierPage() {
     totalFinal,
     flaconGratuit,
   } = useCart();
+
+  const [promoInput, setPromoInput] = useState("");
+  const [appliedCode, setAppliedCode] = useState<string | null>(null);
+  const [promoError, setPromoError] = useState("");
+  const [promoSuccess, setPromoSuccess] = useState(false);
+
+  const promoData = appliedCode ? PROMO_CODES[appliedCode] : null;
+
+  // Computed values with promo applied
+  const shippingOverride = promoData?.type === "shipping" ? 0 : null;
+  const effectiveShipping = shippingOverride !== null ? shippingOverride : fraisPort;
+  const percentDiscount = promoData?.type === "percent" ? Math.round(total * (promoData.value / 100) * 100) / 100 : 0;
+  const bottleDiscount = promoData?.type === "bottle" ? 28 : 0;
+  const finalTotal = Math.max(0, total - percentDiscount - bottleDiscount + effectiveShipping - flaconGratuit * 28);
+
+  function applyPromo() {
+    const code = promoInput.trim().toUpperCase();
+    if (!code) return;
+    if (PROMO_CODES[code]) {
+      setAppliedCode(code);
+      setPromoError("");
+      setPromoSuccess(true);
+      setTimeout(() => setPromoSuccess(false), 2000);
+    } else {
+      setPromoError("Code invalide ou expiré");
+      setTimeout(() => setPromoError(""), 3000);
+    }
+  }
+
+  function removePromo() {
+    setAppliedCode(null);
+    setPromoInput("");
+  }
 
   if (items.length === 0) {
     return (
@@ -194,6 +234,49 @@ export default function PanierPage() {
                 ))}
               </div>
 
+              {/* Promo code */}
+              <div className="mb-5">
+                {appliedCode ? (
+                  <div className="flex items-center justify-between bg-gold/10 border border-gold/30 px-3 py-2">
+                    <div className="flex items-center gap-2 text-gold">
+                      <Tag size={12} />
+                      <span className="text-xs font-medium tracking-wider">{appliedCode}</span>
+                      <span className="text-gold/60 text-xs">— {promoData?.label}</span>
+                    </div>
+                    <button onClick={removePromo} className="text-white/30 hover:text-white/70 transition-colors">
+                      <X size={13} />
+                    </button>
+                  </div>
+                ) : (
+                  <div>
+                    <p className="text-white/30 text-xs mb-2 tracking-wide">Code promo</p>
+                    <div className="flex gap-0">
+                      <input
+                        type="text"
+                        value={promoInput}
+                        onChange={e => { setPromoInput(e.target.value.toUpperCase()); setPromoError(""); }}
+                        onKeyDown={e => e.key === "Enter" && applyPromo()}
+                        placeholder="EX: BIENVENUE"
+                        className="flex-1 min-w-0 bg-black/30 border border-white/10 px-3 py-2 text-xs text-cream placeholder-white/20 outline-none focus:border-gold/30 transition-colors font-mono tracking-wider"
+                      />
+                      <button
+                        onClick={applyPromo}
+                        className={`px-3 py-2 text-xs font-medium transition-all duration-200 shrink-0 ${
+                          promoSuccess
+                            ? "bg-green-600 text-white"
+                            : "bg-gold/80 hover:bg-gold text-black"
+                        }`}
+                      >
+                        {promoSuccess ? <Check size={13} /> : "OK"}
+                      </button>
+                    </div>
+                    {promoError && (
+                      <p className="text-red-400/80 text-[11px] mt-1 animate-fade-in">{promoError}</p>
+                    )}
+                  </div>
+                )}
+              </div>
+
               {/* Totals */}
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
@@ -211,15 +294,27 @@ export default function PanierPage() {
                     </span>
                   </div>
                 )}
+                {percentDiscount > 0 && (
+                  <div className="flex justify-between text-gold">
+                    <span className="flex items-center gap-1.5"><Tag size={12} />{appliedCode} (-{promoData?.value}%)</span>
+                    <span>-{percentDiscount.toFixed(2)} €</span>
+                  </div>
+                )}
+                {bottleDiscount > 0 && (
+                  <div className="flex justify-between text-gold">
+                    <span className="flex items-center gap-1.5"><Gift size={12} />{appliedCode} (1 flacon)</span>
+                    <span>-{bottleDiscount.toFixed(2)} €</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-white/50">Frais de port</span>
-                  <span className={fraisPort === 0 ? "text-gold" : "text-white/70"}>
-                    {fraisPort === 0 ? "Offerts ✓" : `${fraisPort.toFixed(2)} €`}
+                  <span className={effectiveShipping === 0 ? "text-gold" : "text-white/70"}>
+                    {effectiveShipping === 0 ? "Offerts ✓" : `${effectiveShipping.toFixed(2)} €`}
                   </span>
                 </div>
-                {fraisPort > 0 && (
+                {effectiveShipping > 0 && (
                   <p className="text-white/20 text-[11px] italic">
-                    Livraison offerte dès 5 flacons (140 €)
+                    Livraison offerte dès 5 flacons ou avec le code BIENVENUE
                   </p>
                 )}
               </div>
@@ -228,7 +323,7 @@ export default function PanierPage() {
               <div className="border-t border-white/10 mt-5 pt-5 flex justify-between items-center">
                 <span className="text-white font-medium">Total TTC</span>
                 <span className="font-display text-2xl text-gold">
-                  {(totalFinal - flaconGratuit * 28).toFixed(2)} €
+                  {finalTotal.toFixed(2)} €
                 </span>
               </div>
 
