@@ -10,9 +10,16 @@ import { ShieldCheck, Package, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "VPS DIRECT — Parfums de Grandes Marques à -80%",
+  title: "VPS DIRECT | Parfums de Grandes Marques à -80% — Grasse, France",
   description:
-    "Découvrez nos parfums inspirés des plus grandes maisons. 100 ml au prix unique de 28 €. Livraison rapide, satisfait ou remboursé.",
+    "Découvrez 70+ parfums inspirés des plus grandes maisons, fabriqués à Grasse. Flacon 100ml à 28€ TTC. Livraison gratuite dès 140€. Satisfait ou remboursé.",
+  alternates: { canonical: "https://vpsdirect.fr" },
+  openGraph: {
+    title: "VPS DIRECT | Parfums de Grandes Marques à -80%",
+    description: "70+ parfums inspirés · 100ml · 28€ · Fabriqués à Grasse · Livraison gratuite dès 5 flacons",
+    type: "website",
+    url: "https://vpsdirect.fr",
+  },
 };
 
 export default function HomePage() {

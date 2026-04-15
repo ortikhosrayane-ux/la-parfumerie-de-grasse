@@ -5,8 +5,10 @@ import SectionSeparator from "@/app/components/SectionSeparator";
 import { produits } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "À propos — Notre histoire",
-  description: "Découvrez l'histoire de VPS DIRECT, née à deux pas de Grasse, berceau mondial de la parfumerie. Notre engagement : des parfums de qualité accessibles à tous.",
+  title: "Notre Histoire — Parfumerie de Grasse | VPS DIRECT",
+  description: "Découvrez l'histoire de VPS DIRECT, notre savoir-faire grassois et notre engagement pour des parfums de qualité accessibles à tous.",
+  alternates: { canonical: "https://vpsdirect.fr/a-propos" },
+  openGraph: { title: "Notre Histoire | VPS DIRECT", description: "Notre histoire, nos valeurs, notre engagement — à Grasse.", url: "https://vpsdirect.fr/a-propos" },
 };
 
 export default function AProposPage() {

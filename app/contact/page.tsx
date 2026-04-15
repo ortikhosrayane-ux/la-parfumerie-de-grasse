@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contactez VPS DIRECT pour toute question sur nos parfums. Téléphone, email ou formulaire.",
+  title: "Contactez-nous | VPS DIRECT",
+  description: "Besoin d'aide ? Contactez VPS DIRECT par email, téléphone ou WhatsApp. Réponse sous 24h.",
+  alternates: { canonical: "https://vpsdirect.fr/contact" },
+  openGraph: { title: "Contact | VPS DIRECT", description: "Réponse sous 24h — par email, téléphone ou WhatsApp.", url: "https://vpsdirect.fr/contact" },
 };
 
 export default function ContactPage() {

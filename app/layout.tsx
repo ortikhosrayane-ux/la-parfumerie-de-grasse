@@ -1,33 +1,30 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
-import { CartProvider } from "@/app/context/CartContext";
-import { WishlistProvider } from "@/app/context/WishlistContext";
-import Navbar from "@/app/components/Navbar";
-import Footer from "@/app/components/Footer";
-import CustomCursor from "@/app/components/CustomCursor";
-import LoadingScreen from "@/app/components/LoadingScreen";
-import ScrollRevealInit from "@/app/components/ScrollRevealInit";
-import MouseTrail from "@/app/components/MouseTrail";
-import ScrollProgress from "@/app/components/ScrollProgress";
-import SocialProofNotif from "@/app/components/SocialProofNotif";
-import WhatsAppButton from "@/app/components/WhatsAppButton";
-import CookieBanner from "@/app/components/CookieBanner";
-import WelcomePopup from "@/app/components/WelcomePopup";
-import BackToTop from "@/app/components/BackToTop";
+import { CartProvider }       from "@/app/context/CartContext";
+import { WishlistProvider }   from "@/app/context/WishlistContext";
+import { ComparatorProvider } from "@/app/context/ComparatorContext";
+import Navbar                 from "@/app/components/Navbar";
+import Footer                 from "@/app/components/Footer";
+import ScrollRevealInit       from "@/app/components/ScrollRevealInit";
+import ScrollProgress         from "@/app/components/ScrollProgress";
+import ComparatorBar          from "@/app/components/ComparatorBar";
+import ClientOnlyComponents   from "@/app/components/ClientOnlyComponents";
+import JsonLd                 from "@/app/components/JsonLd";
+import LoadingScreen          from "@/app/components/LoadingScreen";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
 });
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-sub",
   display: "swap",
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "600"],
 });
 
 const inter = Inter({
@@ -36,53 +33,94 @@ const inter = Inter({
   display: "swap",
 });
 
+const ORG_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "VPS DIRECT",
+  "url": "https://vpsdirect.fr",
+  "logo": "https://vpsdirect.fr/favicon.svg",
+  "description": "Parfums de grandes marques à -80%, fabriqués à Grasse",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "806, Avenue des Plans",
+    "addressLocality": "Villeneuve-Loubet",
+    "postalCode": "06270",
+    "addressCountry": "FR",
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+33664045145",
+    "email": "vpsdirect0@gmail.com",
+    "contactType": "customer service",
+    "availableLanguage": "French",
+  },
+};
+
 export const metadata: Metadata = {
   title: {
-    template: "%s | VPS DIRECT — Parfums à -80%",
-    default: "VPS DIRECT — Parfums de Grandes Marques à -80%",
+    template: "%s | VPS DIRECT",
+    default: "VPS DIRECT | Parfums de Grandes Marques à -80% — Grasse, France",
   },
   description:
-    "Parfums inspirés des plus grandes maisons. Flacon vaporisateur 100 ml au prix unique de 28 €. Satisfait ou remboursé. Basé à Villeneuve-Loubet (Grasse).",
-  keywords: ["parfums", "parfums pas chers", "parfums inspirés", "VPS DIRECT", "28 euros", "100ml"],
+    "Découvrez 70+ parfums inspirés des plus grandes maisons, fabriqués à Grasse. Flacon 100ml à 28€ TTC. Livraison gratuite dès 140€. Satisfait ou remboursé.",
+  keywords: ["parfums inspirés", "parfums pas chers", "VPS DIRECT", "parfums Grasse", "28 euros", "100ml", "parfums grandes marques"],
+  metadataBase: new URL("https://vpsdirect.fr"),
+  alternates: { canonical: "/" },
+  manifest: "/manifest.json",
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     apple: "/apple-touch-icon.svg",
   },
   openGraph: {
-    title: "VPS DIRECT — Parfums de Grandes Marques à -80%",
-    description: "100 ml · Prix unique 28 € · Satisfait ou Remboursé · Grasse",
+    title: "VPS DIRECT | Parfums de Grandes Marques à -80%",
+    description: "70+ parfums inspirés · 100ml · 28€ · Fabriqués à Grasse · Livraison gratuite dès 5 flacons",
     locale: "fr_FR",
     type: "website",
+    siteName: "VPS DIRECT",
+    images: [{ url: "/hero.png", width: 1200, height: 630, alt: "VPS DIRECT — Parfums de luxe" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VPS DIRECT | Parfums à -80%",
+    description: "70+ parfums inspirés des grandes maisons · 28€ le 100ml",
+    images: ["/hero.png"],
+  },
+  other: {
+    "theme-color": "#C9A84C",
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "black-translucent",
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="fr"
-      className={`${playfair.variable} ${cormorant.variable} ${inter.variable}`}
-    >
+    <html lang="fr" className={`${playfair.variable} ${cormorant.variable} ${inter.variable}`}>
       <body className="bg-ebony text-cream">
+        {/* Loading screen — importé directement (bundle initial) pour s'afficher avant tout contenu */}
         <LoadingScreen />
-        <CustomCursor />
-        <MouseTrail />
+        <JsonLd data={ORG_JSONLD} />
+        {/* Skip to main content — accessibility */}
+        <a href="#main-content" className="skip-link">
+          Aller au contenu principal
+        </a>
+
+        {/* Static critical shell */}
         <ScrollProgress />
-        {/* Animated film grain overlay */}
         <div className="grain-overlay" aria-hidden="true" />
-        <SocialProofNotif />
-        <WhatsAppButton />
-        <BackToTop />
-        <CookieBanner />
-        <WelcomePopup />
+
+        {/* Deferred non-critical client-only bundles */}
+        <ClientOnlyComponents />
+
         <WishlistProvider>
-          <CartProvider>
-            <ScrollRevealInit />
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-          </CartProvider>
+          <ComparatorProvider>
+            <CartProvider>
+              <ScrollRevealInit />
+              <Navbar />
+              <main id="main-content">{children}</main>
+              <Footer />
+              <ComparatorBar />
+            </CartProvider>
+          </ComparatorProvider>
         </WishlistProvider>
       </body>
     </html>

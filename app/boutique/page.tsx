@@ -2,9 +2,16 @@ import { Suspense } from "react";
 import BoutiqueContent from "./BoutiqueContent";
 
 export const metadata = {
-  title: "Boutique — Tous nos parfums à 28 €",
+  title: "Boutique — Tous nos Parfums | VPS DIRECT",
   description:
-    "Parcourez notre catalogue de 70+ parfums inspirés des plus grandes maisons. Homme, Femme, Mixte. Prix unique 28 € · 100 ml.",
+    "Explorez notre collection de parfums homme, femme et mixte inspirés des grandes marques. 28€ le flacon 100ml. Livraison gratuite dès 5 flacons.",
+  alternates: { canonical: "https://vpsdirect.fr/boutique" },
+  openGraph: {
+    title: "Boutique — Tous nos Parfums | VPS DIRECT",
+    description: "70+ parfums inspirés · Homme, Femme, Mixte · 28€ le 100ml",
+    type: "website",
+    url: "https://vpsdirect.fr/boutique",
+  },
 };
 
 export default function BoutiquePage() {

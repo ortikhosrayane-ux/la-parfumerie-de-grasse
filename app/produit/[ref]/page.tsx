@@ -7,6 +7,9 @@ import AddToCartButton from "@/app/components/AddToCartButton";
 import ProductFlacon from "@/app/components/ProductFlacon";
 import OlfactivePyramid from "@/app/components/OlfactivePyramid";
 import StockIndicator from "@/app/components/StockIndicator";
+import ProductReviews from "@/app/components/ProductReviews";
+import { getProductRatings } from "@/lib/reviews";
+import JsonLd from "@/app/components/JsonLd";
 
 interface Props {
   params: Promise<{ ref: string }>;
@@ -32,6 +35,27 @@ export default async function ProduitPage({ params }: Props) {
   if (!product) notFound();
 
   const suggestions = getSuggestions(product, 4);
+  const ratings = getProductRatings(product.ref);
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": product.nom,
+    "description": product.description,
+    "brand": { "@type": "Brand", "name": "VPS DIRECT" },
+    "offers": {
+      "@type": "Offer",
+      "price": "28.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "Organization", "name": "VPS DIRECT" },
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": ratings.average.toFixed(1),
+      "reviewCount": ratings.count,
+    },
+  };
 
   const genreLabel =
     product.genre === "homme"
@@ -48,6 +72,7 @@ export default async function ProduitPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={productJsonLd} />
       {/* Breadcrumb */}
       <nav className="max-w-7xl mx-auto px-6 pt-6 pb-2">
         <ol className="flex items-center gap-2 text-xs text-white/30">
@@ -182,6 +207,11 @@ export default async function ProduitPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* Reviews */}
+      <div className="max-w-7xl mx-auto px-6">
+        <ProductReviews productRef={product.ref} productName={product.nom} />
+      </div>
 
       {/* Suggestions */}
       {suggestions.length > 0 && (

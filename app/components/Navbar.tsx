@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { useCart } from "@/app/context/CartContext";
 import { useWishlist } from "@/app/context/WishlistContext";
-import { useEffect, useRef, useState } from "react";
-import { ShoppingBag, Menu, X, Phone, Mail, Heart } from "lucide-react";
+import { useEffect, useRef, useState, useCallback } from "react";
+import { ShoppingBag, Menu, X, Phone, Mail, Heart, Search } from "lucide-react";
 
 export default function Navbar() {
   const { itemCount } = useCart();
   const { count: wishCount } = useWishlist();
+
+  const openSearch = useCallback(() => {
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+  }, []);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [badgeKey, setBadgeKey] = useState(0); // reset pour re-trigger animation
@@ -111,8 +115,18 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Right: favoris + panier + burger */}
+          {/* Right: search + favoris + panier + burger */}
           <div className="flex items-center gap-4">
+            {/* Search trigger */}
+            <button
+              onClick={openSearch}
+              aria-label="Rechercher (Ctrl+K)"
+              className="hidden md:flex items-center gap-2 text-white/35 hover:text-gold transition-colors duration-200 border border-white/8 hover:border-gold/30 px-3 py-1.5 text-xs"
+            >
+              <Search size={13} />
+              <span className="text-white/25">Ctrl K</span>
+            </button>
+
             {/* Wishlist */}
             <Link
               href="/favoris"
@@ -169,6 +183,14 @@ export default function Navbar() {
         {/* Mobile menu */}
         {mobileOpen && (
           <div className="md:hidden bg-black/98 border-t border-white/8 px-6 py-6 space-y-5 animate-fade-in">
+            {/* Mobile search */}
+            <button
+              onClick={() => { setMobileOpen(false); openSearch(); }}
+              className="w-full flex items-center gap-3 bg-white/4 border border-white/8 px-4 py-2.5 text-white/40 text-sm"
+            >
+              <Search size={14} />
+              <span>Rechercher…</span>
+            </button>
             {navLinks.map((link) => (
               <Link
                 key={link.href}

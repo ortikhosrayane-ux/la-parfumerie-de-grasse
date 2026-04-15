@@ -1097,6 +1097,69 @@ body {
 .welcome-close:hover { color: rgba(255,255,255,0.7); }
 
 /* ══════════════════════════════════════════════════
+   SEARCH MODAL — Ctrl+K
+══════════════════════════════════════════════════ */
+.search-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: max(80px, 12vh);
+  padding-left: 16px;
+  padding-right: 16px;
+  animation: fadeIn 0.15s ease forwards;
+}
+.search-modal {
+  width: 100%;
+  max-width: 580px;
+  background: rgba(12,12,12,0.98);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(201,168,76,0.06);
+  animation: scaleIn 0.18s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+  overflow: hidden;
+}
+.search-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: var(--font-sans);
+  color: rgba(255,255,255,0.4);
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════════════
+   COMPARATOR BAR — fixed bottom
+══════════════════════════════════════════════════ */
+@keyframes comparBarIn {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.comparator-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99940;
+  background: rgba(10,10,10,0.97);
+  border-top: 1px solid rgba(201,168,76,0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 12px 24px;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.6);
+  animation: comparBarIn 0.35s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+}
+
+/* ══════════════════════════════════════════════════
    BACK TO TOP BUTTON
 ══════════════════════════════════════════════════ */
 .back-to-top {
@@ -1162,6 +1225,61 @@ body {
   .particle:nth-child(n+16) { display: none; }
   .hero-halo { width: 320px; height: 320px; }
   .hero-brume { height: 120px; }
+}
+
+/* ══════════════════════════════════════════════════
+   SKIP LINK — accessibilité clavier
+══════════════════════════════════════════════════ */
+.skip-link {
+  position: absolute;
+  top: -999px;
+  left: 8px;
+  z-index: 999999;
+  background: #C9A84C;
+  color: #000;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 4px 4px;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* ══════════════════════════════════════════════════
+   KONAMI EGG — animation chute de particules
+══════════════════════════════════════════════════ */
+@keyframes konamiFall {
+  0%   { transform: translateY(-60px) rotate(0deg) scale(1);   opacity: 1; }
+  80%  { opacity: 0.9; }
+  100% { transform: translateY(110vh) rotate(var(--rot, 360deg)) scale(0.6); opacity: 0; }
+}
+
+/* ══════════════════════════════════════════════════
+   IMPRESSION — styles d'impression
+══════════════════════════════════════════════════ */
+@media print {
+  .grain-overlay,
+  .loading-screen,
+  .custom-cursor,
+  .trail-dot,
+  .social-proof-notif,
+  .whatsapp-btn,
+  .back-to-top,
+  nav,
+  footer { display: none !important; }
+
+  body { background: white !important; color: black !important; }
+  a    { color: black !important; text-decoration: underline; }
+
+  .font-display { font-family: Georgia, serif; }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
 }
 
 /* ══════════════════════════════════════════════════

@@ -1,0 +1,20 @@
+{
+  "name": "VPS DIRECT — Parfums de Grandes Marques",
+  "short_name": "VPS DIRECT",
+  "description": "Parfums inspirés des grandes marques à 28€ le flacon 100ml — Grasse, France",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#C9A84C",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    { "src": "/favicon.svg",         "sizes": "any",     "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/apple-touch-icon.svg","sizes": "180x180", "type": "image/svg+xml" }
+  ],
+  "screenshots": [],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

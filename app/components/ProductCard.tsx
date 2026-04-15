@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useCart } from "@/app/context/CartContext";
 import { useWishlist } from "@/app/context/WishlistContext";
+import { useComparator } from "@/app/context/ComparatorContext";
 import type { Product } from "@/lib/products";
 import { useState, useRef, useCallback, useEffect } from "react";
-import { ShoppingBag, Check, Heart } from "lucide-react";
+import { ShoppingBag, Check, Heart, BarChart2 } from "lucide-react";
 import FlaconIcon from "./FlaconIcon";
 
 interface Props {
@@ -29,6 +30,7 @@ const studioLight: Record<string, string> = {
 export default function ProductCard({ product, showLink = true, isBestseller = false }: Props) {
   const { addToCart } = useCart();
   const { isWished, toggle: toggleWish } = useWishlist();
+  const { add: addToCompare, remove: removeFromCompare, has: inCompare, isFull } = useComparator();
   const [added, setAdded] = useState(false);
   const cardRef = useRef<HTMLElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
@@ -232,6 +234,25 @@ export default function ProductCard({ product, showLink = true, isBestseller = f
           }`}
         >
           <Heart size={14} fill={isWished(product.ref) ? "currentColor" : "none"} />
+        </button>
+
+        {/* Compare button */}
+        <button
+          onClick={(e) => {
+            e.preventDefault(); e.stopPropagation();
+            inCompare(product.ref) ? removeFromCompare(product.ref) : addToCompare(product);
+          }}
+          aria-label={inCompare(product.ref) ? "Retirer du comparateur" : "Ajouter au comparateur"}
+          title={!inCompare(product.ref) && isFull ? "Comparateur plein (3 max)" : undefined}
+          className={`absolute top-12 right-3 z-20 w-8 h-8 flex items-center justify-center transition-all duration-200 ${
+            inCompare(product.ref)
+              ? "text-blue-400 bg-blue-400/15 border border-blue-400/30"
+              : isFull
+                ? "text-white/15 bg-black/20 border border-white/8 cursor-not-allowed"
+                : "text-white/30 bg-black/30 border border-white/10 hover:text-blue-400 hover:border-blue-400/30"
+          }`}
+        >
+          <BarChart2 size={13} />
         </button>
 
         <span className="absolute bottom-2 right-3 text-white/18 text-[10px] tracking-widest font-mono z-20">
