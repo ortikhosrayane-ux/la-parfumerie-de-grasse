@@ -21,7 +21,7 @@ export default function MentionsLegalesPage() {
             <h2 className="font-display text-2xl text-cream font-light mb-4">1. Éditeur du site</h2>
             <p>Le présent site est édité par :</p>
             <div className="bg-stone-950 border border-white/10 p-6 mt-4 space-y-1 text-white/70">
-              <p><strong className="text-white">Dénomination sociale :</strong> VPS DIRECT</p>
+              <p><strong className="text-white">Dénomination sociale :</strong> La Parfumerie de Grasse</p>
               <p><strong className="text-white">Forme juridique :</strong> SASU (Société par Actions Simplifiée Unipersonnelle)</p>
               <p><strong className="text-white">SIRET :</strong> 82951444700046</p>
               <p><strong className="text-white">Siège social :</strong> 806, Avenue des Plans — 06270 Villeneuve-Loubet</p>
@@ -39,17 +39,17 @@ export default function MentionsLegalesPage() {
             <h2 className="font-display text-2xl text-cream font-light mb-4">3. Propriété intellectuelle</h2>
             <p>
               Le contenu de ce site (textes, images, graphismes, logo, icônes, etc.) est la propriété exclusive
-              de VPS DIRECT, sauf mention contraire. Toute reproduction, représentation, modification, publication
-              ou adaptation de tout ou partie du site est interdite sans autorisation préalable écrite de VPS DIRECT.
+              de La Parfumerie de Grasse, sauf mention contraire. Toute reproduction, représentation, modification, publication
+              ou adaptation de tout ou partie du site est interdite sans autorisation préalable écrite de La Parfumerie de Grasse.
             </p>
           </div>
 
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">4. Clause de non-affiliation</h2>
             <p>
-              VPS DIRECT commercialise des parfums génériques <em>inspirés</em> des créations de grandes maisons de
+              La Parfumerie de Grasse commercialise des parfums génériques <em>inspirés</em> des créations de grandes maisons de
               parfumerie. Les noms de marques cités sur ce site (Chanel, Dior, Guerlain, etc.) sont des marques
-              déposées appartenant à leurs propriétaires respectifs. VPS DIRECT n&apos;est en aucun cas affilié,
+              déposées appartenant à leurs propriétaires respectifs. La Parfumerie de Grasse n&apos;est en aucun cas affilié,
               associé, autorisé, approuvé ou officiellement lié à ces marques.
             </p>
           </div>
@@ -75,8 +75,8 @@ export default function MentionsLegalesPage() {
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">7. Responsabilité</h2>
             <p>
-              VPS DIRECT s&apos;efforce d&apos;assurer l&apos;exactitude et la mise à jour des informations diffusées
-              sur ce site. Cependant, VPS DIRECT ne peut garantir l&apos;exactitude, la précision ou l&apos;exhaustivité
+              La Parfumerie de Grasse s&apos;efforce d&apos;assurer l&apos;exactitude et la mise à jour des informations diffusées
+              sur ce site. Cependant, La Parfumerie de Grasse ne peut garantir l&apos;exactitude, la précision ou l&apos;exhaustivité
               des informations mises à disposition sur ce site.
             </p>
           </div>

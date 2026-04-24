@@ -12,9 +12,9 @@ export default function Footer() {
           {/* Column 1 — Brand (2 cols wide) */}
           <div className="lg:col-span-2">
             <div className="mb-5">
-              <span className="text-gold font-display text-xs tracking-[0.4em] uppercase font-light">VPS</span>
+              <span className="text-gold font-display text-xs tracking-[0.4em] uppercase font-light">La Parfumerie</span>
               <br />
-              <span className="text-cream font-display text-2xl tracking-[0.3em] uppercase font-semibold">DIRECT</span>
+              <span className="text-cream font-display text-2xl tracking-[0.3em] uppercase font-semibold">de Grasse</span>
             </div>
             <p className="text-white/40 text-sm leading-relaxed mb-2">
               Parfums inspirés des grandes maisons de couture, fabriqués en France avec des matières premières de qualité.
@@ -148,7 +148,7 @@ export default function Footer() {
       <div className="border-t border-white/8">
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <p className="text-white/20 text-xs">© 2026 VPS DIRECT — SASU — SIRET : 82951444700046</p>
+            <p className="text-white/20 text-xs">© 2026 La Parfumerie de Grasse — SASU — SIRET : 82951444700046</p>
             <p className="text-white/12 text-xs mt-0.5">806, Avenue des Plans — 06270 Villeneuve-Loubet</p>
           </div>
           <div className="flex flex-wrap gap-4">

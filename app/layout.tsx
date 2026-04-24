@@ -36,7 +36,7 @@ const inter = Inter({
 const ORG_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "VPS DIRECT",
+  "name": "La Parfumerie de Grasse",
   "url": "https://vpsdirect.fr",
   "logo": "https://vpsdirect.fr/favicon.svg",
   "description": "Parfums de grandes marques à -80%, fabriqués à Grasse",
@@ -58,12 +58,12 @@ const ORG_JSONLD = {
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | VPS DIRECT",
-    default: "VPS DIRECT | Parfums de Grandes Marques à -80% — Grasse, France",
+    template: "%s | La Parfumerie de Grasse",
+    default: "La Parfumerie de Grasse | Parfums de Grandes Marques à -80% — Grasse, France",
   },
   description:
     "Découvrez 70+ parfums inspirés des plus grandes maisons, fabriqués à Grasse. Flacon 100ml à 28€ TTC. Livraison gratuite dès 140€. Satisfait ou remboursé.",
-  keywords: ["parfums inspirés", "parfums pas chers", "VPS DIRECT", "parfums Grasse", "28 euros", "100ml", "parfums grandes marques"],
+  keywords: ["parfums inspirés", "parfums pas chers", "La Parfumerie de Grasse", "parfums Grasse", "28 euros", "100ml", "parfums grandes marques"],
   metadataBase: new URL("https://vpsdirect.fr"),
   alternates: { canonical: "/" },
   manifest: "/manifest.json",
@@ -72,16 +72,16 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.svg",
   },
   openGraph: {
-    title: "VPS DIRECT | Parfums de Grandes Marques à -80%",
+    title: "La Parfumerie de Grasse | Parfums de Grandes Marques à -80%",
     description: "70+ parfums inspirés · 100ml · 28€ · Fabriqués à Grasse · Livraison gratuite dès 5 flacons",
     locale: "fr_FR",
     type: "website",
-    siteName: "VPS DIRECT",
-    images: [{ url: "/hero.png", width: 1200, height: 630, alt: "VPS DIRECT — Parfums de luxe" }],
+    siteName: "La Parfumerie de Grasse",
+    images: [{ url: "/hero.png", width: 1200, height: 630, alt: "La Parfumerie de Grasse — Parfums de luxe" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VPS DIRECT | Parfums à -80%",
+    title: "La Parfumerie de Grasse | Parfums à -80%",
     description: "70+ parfums inspirés des grandes maisons · 28€ le 100ml",
     images: ["/hero.png"],
   },

@@ -20,12 +20,12 @@ export default function PolitiqueConfidentialitePage() {
         <div className="space-y-10 text-white/60 text-sm leading-relaxed">
 
           <p>
-            VPS DIRECT accorde une grande importance à la protection de vos données personnelles. La présente politique décrit comment nous collectons, utilisons et protégeons vos informations.
+            La Parfumerie de Grasse accorde une grande importance à la protection de vos données personnelles. La présente politique décrit comment nous collectons, utilisons et protégeons vos informations.
           </p>
 
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">1. Responsable du traitement</h2>
-            <p>VPS DIRECT — SASU — SIRET 82951444700046 — 806, Avenue des Plans, 06270 Villeneuve-Loubet — vpsdirect0@gmail.com</p>
+            <p>La Parfumerie de Grasse — SASU — SIRET 82951444700046 — 806, Avenue des Plans, 06270 Villeneuve-Loubet — vpsdirect0@gmail.com</p>
           </div>
 
           <div>

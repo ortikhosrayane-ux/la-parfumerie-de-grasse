@@ -21,25 +21,25 @@ export default function CGVPage() {
 
           <div className="bg-gold/5 border border-gold/20 p-5 text-sm">
             <p className="text-gold font-medium mb-1">Mise à jour : Avril 2026</p>
-            <p>Les présentes CGV régissent les ventes effectuées sur le site VPS DIRECT (vpsdirect0@gmail.com).</p>
+            <p>Les présentes CGV régissent les ventes effectuées sur le site La Parfumerie de Grasse (vpsdirect0@gmail.com).</p>
           </div>
 
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">Art. 1 — Identification du vendeur</h2>
-            <p>VPS DIRECT — SASU — SIRET 82951444700046 — 806, Avenue des Plans, 06270 Villeneuve-Loubet. Contact : vpsdirect0@gmail.com | 06 64 04 51 45.</p>
+            <p>La Parfumerie de Grasse — SASU — SIRET 82951444700046 — 806, Avenue des Plans, 06270 Villeneuve-Loubet. Contact : vpsdirect0@gmail.com | 06 64 04 51 45.</p>
           </div>
 
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">Art. 2 — Nature des produits</h2>
             <p>
-              VPS DIRECT commercialise des parfums génériques <strong className="text-white/80">inspirés</strong> de fragrances de grandes marques. Ces parfums sont des créations originales aux notes olfactives similaires. Ils ne sont pas fabriqués ni commercialisés par les marques mentionnées à titre de référence.
+              La Parfumerie de Grasse commercialise des parfums génériques <strong className="text-white/80">inspirés</strong> de fragrances de grandes marques. Ces parfums sont des créations originales aux notes olfactives similaires. Ils ne sont pas fabriqués ni commercialisés par les marques mentionnées à titre de référence.
             </p>
           </div>
 
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">Art. 3 — Prix</h2>
             <p>
-              Tous nos parfums sont vendus au <strong className="text-white/80">prix unique de 28 € TTC</strong> le flacon vaporisateur de 100 ml. Les prix sont indiqués en euros toutes taxes comprises. VPS DIRECT se réserve le droit de modifier ses prix à tout moment, étant précisé que les produits seront facturés au prix en vigueur au moment de la validation de la commande.
+              Tous nos parfums sont vendus au <strong className="text-white/80">prix unique de 28 € TTC</strong> le flacon vaporisateur de 100 ml. Les prix sont indiqués en euros toutes taxes comprises. La Parfumerie de Grasse se réserve le droit de modifier ses prix à tout moment, étant précisé que les produits seront facturés au prix en vigueur au moment de la validation de la commande.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export default function CGVPage() {
 
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">Art. 6 — Offre fidélité</h2>
-            <p>Pour chaque tranche de 10 flacons commandés, VPS DIRECT offre 1 flacon supplémentaire au choix du client. Cette offre s&apos;applique automatiquement (11ᵉ, 22ᵉ, 33ᵉ flacon, etc.).</p>
+            <p>Pour chaque tranche de 10 flacons commandés, La Parfumerie de Grasse offre 1 flacon supplémentaire au choix du client. Cette offre s&apos;applique automatiquement (11ᵉ, 22ᵉ, 33ᵉ flacon, etc.).</p>
           </div>
 
           <div>
@@ -82,19 +82,19 @@ export default function CGVPage() {
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">Art. 9 — Garantie "Satisfait ou Remboursé"</h2>
             <p>
-              VPS DIRECT s&apos;engage à rembourser intégralement tout client insatisfait ayant retourné le produit dans les <strong className="text-white/80">14 jours</strong> suivant la réception, dans son emballage d&apos;origine et non utilisé (ou à peine ouvert). Pour déclencher la procédure : <a href="mailto:vpsdirect0@gmail.com" className="text-gold">vpsdirect0@gmail.com</a>.
+              La Parfumerie de Grasse s&apos;engage à rembourser intégralement tout client insatisfait ayant retourné le produit dans les <strong className="text-white/80">14 jours</strong> suivant la réception, dans son emballage d&apos;origine et non utilisé (ou à peine ouvert). Pour déclencher la procédure : <a href="mailto:vpsdirect0@gmail.com" className="text-gold">vpsdirect0@gmail.com</a>.
             </p>
           </div>
 
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">Art. 10 — Paiement</h2>
-            <p>Le paiement s&apos;effectue en ligne par carte bancaire (Visa, Mastercard, Amex) via la plateforme sécurisée Stripe. VPS DIRECT ne stocke aucune donnée bancaire.</p>
+            <p>Le paiement s&apos;effectue en ligne par carte bancaire (Visa, Mastercard, Amex) via la plateforme sécurisée Stripe. La Parfumerie de Grasse ne stocke aucune donnée bancaire.</p>
           </div>
 
           <div>
             <h2 className="font-display text-2xl text-cream font-light mb-4">Art. 11 — Litiges</h2>
             <p>
-              En cas de litige, le client s&apos;adressera en priorité à VPS DIRECT pour tenter une résolution amiable. À défaut, les tribunaux français seront compétents. Le droit applicable est le droit français.
+              En cas de litige, le client s&apos;adressera en priorité à La Parfumerie de Grasse pour tenter une résolution amiable. À défaut, les tribunaux français seront compétents. Le droit applicable est le droit français.
             </p>
           </div>
 

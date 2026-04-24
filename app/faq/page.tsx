@@ -3,10 +3,10 @@ import FaqContent from "./FaqContent";
 import JsonLd from "@/app/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Questions Fréquentes | VPS DIRECT",
+  title: "Questions Fréquentes | La Parfumerie de Grasse",
   description: "Trouvez les réponses à vos questions sur nos parfums, la livraison, les retours et notre garantie satisfait ou remboursé.",
   alternates: { canonical: "https://vpsdirect.fr/faq" },
-  openGraph: { title: "FAQ | VPS DIRECT", description: "Toutes les réponses à vos questions sur VPS DIRECT.", url: "https://vpsdirect.fr/faq" },
+  openGraph: { title: "FAQ | La Parfumerie de Grasse", description: "Toutes les réponses à vos questions sur La Parfumerie de Grasse.", url: "https://vpsdirect.fr/faq" },
 };
 
 const FAQ_JSONLD = {

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contactez-nous | VPS DIRECT",
-  description: "Besoin d'aide ? Contactez VPS DIRECT par email, téléphone ou WhatsApp. Réponse sous 24h.",
+  title: "Contactez-nous | La Parfumerie de Grasse",
+  description: "Besoin d'aide ? Contactez La Parfumerie de Grasse par email, téléphone ou WhatsApp. Réponse sous 24h.",
   alternates: { canonical: "https://vpsdirect.fr/contact" },
-  openGraph: { title: "Contact | VPS DIRECT", description: "Réponse sous 24h — par email, téléphone ou WhatsApp.", url: "https://vpsdirect.fr/contact" },
+  openGraph: { title: "Contact | La Parfumerie de Grasse", description: "Réponse sous 24h — par email, téléphone ou WhatsApp.", url: "https://vpsdirect.fr/contact" },
 };
 
 export default function ContactPage() {
@@ -15,7 +15,7 @@ export default function ContactPage() {
       <section className="py-16 bg-black border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6">
           <p className="text-gold text-xs tracking-[0.5em] uppercase mb-3">
-            VPS DIRECT
+            La Parfumerie de Grasse
           </p>
           <h1 className="font-display text-5xl text-cream font-light">
             Nous contacter

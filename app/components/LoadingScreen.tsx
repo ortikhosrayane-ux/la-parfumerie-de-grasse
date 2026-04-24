@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-const BRAND = "VPS DIRECT";
+const BRAND = "LA PARFUMERIE DE GRASSE";
 const SUBTITLE = "Grasse — Capitale Mondiale du Parfum";
+// "LA PARFUMERIE" = chars 0-12, space at 13, "DE GRASSE" = chars 14-22
+const LINE2_START = 14;
 
 export default function LoadingScreen() {
   const [phase, setPhase] = useState<"hidden" | "letters" | "flash" | "sub" | "out" | "gone">("hidden");
@@ -32,6 +34,25 @@ export default function LoadingScreen() {
   }, []);
 
   if (phase === "hidden" || phase === "gone") return null;
+
+  const letterStyle = (globalIdx: number, char: string): React.CSSProperties => ({
+    display: "inline-block",
+    opacity: globalIdx < litCount ? 1 : 0,
+    transform: globalIdx < litCount ? "translateY(0)" : "translateY(20px)",
+    transition: "opacity 0.25s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1)",
+    color: globalIdx < litCount ? "#C9A84C" : "transparent",
+    textShadow: globalIdx < litCount ? "0 0 20px rgba(201,168,76,0.5)" : "none",
+    whiteSpace: char === " " ? "pre" : undefined,
+  });
+
+  const lineStyle: React.CSSProperties = {
+    fontFamily: "var(--font-display)",
+    fontSize: "clamp(16px, 4vw, 38px)",
+    fontWeight: 300,
+    letterSpacing: "0.35em",
+    color: "#F5F0E8",
+    display: "flex",
+  };
 
   return (
     <div
@@ -67,7 +88,7 @@ export default function LoadingScreen() {
         />
       )}
 
-      {/* Gold "V" mark */}
+      {/* Gold "L" mark */}
       <div
         style={{
           width: 48,
@@ -91,40 +112,24 @@ export default function LoadingScreen() {
             lineHeight: 1,
           }}
         >
-          V
+          L
         </span>
       </div>
 
-      {/* Letter-by-letter brand name */}
-      <div
-        style={{
-          fontFamily: "var(--font-display)",
-          fontSize: "clamp(28px, 6vw, 52px)",
-          fontWeight: 300,
-          letterSpacing: "0.5em",
-          color: "#F5F0E8",
-          display: "flex",
-        }}
-      >
-        {BRAND.split("").map((char, i) => (
-          <span
-            key={i}
-            style={{
-              display: "inline-block",
-              opacity: i < litCount ? 1 : 0,
-              transform: i < litCount ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.25s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1)",
-              color: i < litCount ? "#C9A84C" : "transparent",
-              textShadow:
-                i < litCount
-                  ? "0 0 20px rgba(201,168,76,0.5)"
-                  : "none",
-              whiteSpace: char === " " ? "pre" : undefined,
-            }}
-          >
-            {char}
-          </span>
-        ))}
+      {/* Letter-by-letter brand name — 2 lines */}
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+        {/* Line 1: LA PARFUMERIE */}
+        <div style={lineStyle}>
+          {BRAND.slice(0, LINE2_START - 1).split("").map((char, i) => (
+            <span key={i} style={letterStyle(i, char)}>{char}</span>
+          ))}
+        </div>
+        {/* Line 2: DE GRASSE */}
+        <div style={lineStyle}>
+          {BRAND.slice(LINE2_START).split("").map((char, i) => (
+            <span key={i} style={letterStyle(LINE2_START + i, char)}>{char}</span>
+          ))}
+        </div>
       </div>
 
       {/* Subtitle */}

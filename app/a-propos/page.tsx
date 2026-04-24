@@ -5,10 +5,10 @@ import SectionSeparator from "@/app/components/SectionSeparator";
 import { produits } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Notre Histoire — Parfumerie de Grasse | VPS DIRECT",
-  description: "Découvrez l'histoire de VPS DIRECT, notre savoir-faire grassois et notre engagement pour des parfums de qualité accessibles à tous.",
+  title: "Notre Histoire — Parfumerie de Grasse | La Parfumerie de Grasse",
+  description: "Découvrez l'histoire de La Parfumerie de Grasse, notre savoir-faire grassois et notre engagement pour des parfums de qualité accessibles à tous.",
   alternates: { canonical: "https://vpsdirect.fr/a-propos" },
-  openGraph: { title: "Notre Histoire | VPS DIRECT", description: "Notre histoire, nos valeurs, notre engagement — à Grasse.", url: "https://vpsdirect.fr/a-propos" },
+  openGraph: { title: "Notre Histoire | La Parfumerie de Grasse", description: "Notre histoire, nos valeurs, notre engagement — à Grasse.", url: "https://vpsdirect.fr/a-propos" },
 };
 
 export default function AProposPage() {
@@ -24,7 +24,7 @@ export default function AProposPage() {
             <span className="text-gradient-gold">de Grasse</span>
           </h1>
           <p className="text-white/50 text-lg leading-relaxed max-w-2xl mx-auto reveal">
-            VPS DIRECT est une entreprise française fondée à Villeneuve-Loubet, à quelques kilomètres
+            La Parfumerie de Grasse est une entreprise française fondée à Villeneuve-Loubet, à quelques kilomètres
             seulement de Grasse — berceau mondial de la parfumerie depuis le XVIe siècle.
           </p>
         </div>
@@ -50,7 +50,7 @@ export default function AProposPage() {
                 et de distillation qui font la réputation mondiale de la parfumerie française.
               </p>
               <p>
-                VPS DIRECT s&apos;inscrit dans cette tradition en proposant des parfums inspirés
+                La Parfumerie de Grasse s&apos;inscrit dans cette tradition en proposant des parfums inspirés
                 des plus grandes fragrances, fabriqués avec le même soin et la même exigence
                 qualitative — à un prix accessible au plus grand nombre.
               </p>
@@ -136,7 +136,7 @@ export default function AProposPage() {
         <div className="text-center mb-14 reveal">
           <p className="text-gold text-xs tracking-[0.4em] uppercase mb-3">En chiffres</p>
           <h2 className="font-display text-4xl text-cream font-light title-reveal-line inline-block">
-            VPS DIRECT aujourd&apos;hui
+            La Parfumerie de Grasse aujourd&apos;hui
           </h2>
         </div>
 

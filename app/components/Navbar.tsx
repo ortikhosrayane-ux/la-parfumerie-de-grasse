@@ -87,18 +87,18 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex flex-col leading-none group shrink-0">
             <span
-              className={`text-gold font-display tracking-[0.45em] uppercase font-light transition-all duration-300 ${
-                scrolled ? "text-[9px]" : "text-[11px]"
+              className={`text-gold font-display tracking-[0.15em] uppercase font-light transition-all duration-300 ${
+                scrolled ? "text-[8px]" : "text-[10px]"
               }`}
             >
-              VPS
+              La Parfumerie
             </span>
             <span
-              className={`logo-shimmer font-display tracking-[0.3em] uppercase font-semibold -mt-0.5 transition-all duration-300 ${
-                scrolled ? "text-lg" : "text-xl"
+              className={`logo-shimmer font-display tracking-[0.1em] uppercase font-semibold -mt-0.5 transition-all duration-300 ${
+                scrolled ? "text-base" : "text-lg"
               }`}
             >
-              DIRECT
+              de Grasse
             </span>
           </Link>
 

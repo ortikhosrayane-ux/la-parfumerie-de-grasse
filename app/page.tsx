@@ -10,12 +10,12 @@ import { ShieldCheck, Package, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "VPS DIRECT | Parfums de Grandes Marques à -80% — Grasse, France",
+  title: "La Parfumerie de Grasse | Parfums de Grandes Marques à -80% — Grasse, France",
   description:
     "Découvrez 70+ parfums inspirés des plus grandes maisons, fabriqués à Grasse. Flacon 100ml à 28€ TTC. Livraison gratuite dès 140€. Satisfait ou remboursé.",
   alternates: { canonical: "https://vpsdirect.fr" },
   openGraph: {
-    title: "VPS DIRECT | Parfums de Grandes Marques à -80%",
+    title: "La Parfumerie de Grasse | Parfums de Grandes Marques à -80%",
     description: "70+ parfums inspirés · 100ml · 28€ · Fabriqués à Grasse · Livraison gratuite dès 5 flacons",
     type: "website",
     url: "https://vpsdirect.fr",
@@ -38,7 +38,7 @@ export default function HomePage() {
           <div className="ken-burns absolute inset-0">
             <Image
               src="/hero.png"
-              alt="VPS DIRECT — Parfums de luxe inspirés des grandes marques"
+              alt="La Parfumerie de Grasse — Parfums de luxe inspirés des grandes marques"
               fill
               priority
               quality={90}
@@ -185,7 +185,7 @@ export default function HomePage() {
             Nos engagements
           </p>
           <h2 className="font-display text-4xl text-cream font-light title-reveal-line inline-block">
-            Pourquoi choisir VPS DIRECT ?
+            Pourquoi choisir La Parfumerie de Grasse ?
           </h2>
         </div>
 
@@ -382,7 +382,7 @@ export default function HomePage() {
           <div className="text-center reveal">
             <p className="text-gold text-xs tracking-[0.4em] uppercase mb-3">Témoignages</p>
             <h2 className="font-display text-4xl text-cream font-light title-reveal-line inline-block mb-4">
-              Ils adorent VPS DIRECT
+              Ils adorent La Parfumerie de Grasse
             </h2>
             <p className="text-white/40 text-sm max-w-lg mx-auto">
               Des milliers de clients satisfaits nous font confiance chaque mois
